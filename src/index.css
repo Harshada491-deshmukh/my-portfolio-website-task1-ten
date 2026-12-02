@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-ink-900 font-sans text-slate-300 antialiased; }
+h1, h2, h3, h4 { @apply font-display text-white; }
+:focus-visible { outline: 2px solid #8FA5FF; outline-offset: 3px; border-radius: 6px; }
+
+@layer components {
+  .glass { @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200; }
+  .btn-primary { @apply bg-gradient-to-r from-accent to-violet-glow text-white shadow-lg shadow-accent/20 hover:brightness-110 hover:-translate-y-0.5; }
+  .btn-ghost { @apply glass text-white hover:bg-white/10; }
+  .chip { @apply rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-slate-200; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
